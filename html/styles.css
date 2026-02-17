@@ -1,0 +1,62 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Fenêtre de map centrée */
+#container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 700px;
+    /* largeur de la fenêtre */
+    height: 700px;
+    /* hauteur de la fenêtre */
+    transform: translate(-50%, -50%);
+    display: none;
+    /* contrôlé par app.js (action show/hide) */
+    z-index: 9999;
+    pointer-events: auto;
+    /* important pour cliquer / drag / zoom */
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+#container.fullscreen {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+#mapCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: transparent;
+}
+
+/* Mode overlay : conteneur invisible, polygones seuls visibles */
+#container.overlay {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent !important;
+    /* pas de fond */
+    pointer-events: none;
+    /* map GTA reste interactive */
+}
